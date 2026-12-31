@@ -4,6 +4,14 @@ An Arabic, offline Android catalog for networking equipment. Built in Java with 
 
 [Download the debug APK](apk/MegaNetStore.apk) · [Arabic video guide](DEMO_AR.md)
 
+## Version 1.1
+
+The shared activity now passes the application to the Android ViewModel factory on all three screens. This fixes the startup crash caused by the default factory looking for a zero-argument constructor.
+
+This debug APK uses a different signing key from version 1.0. If you installed 1.0, uninstall it before installing 1.1. Uninstalling erases the local catalog and preferences. Use another device if you need to keep the original data.
+
+Run `./gradlew :app:testDebugUnitTest` or `gradlew.bat :app:testDebugUnitTest` to run the Android 11 Robolectric test for startup, layout switching, product details, adding a product and search.
+
 ## Run
 
 1. Open this folder in Android Studio with Android Gradle Plugin 9.0.1 support. Use JDK 17 or 21 and install Android SDK Platform 35 and Build Tools 36.0.0.

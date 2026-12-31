@@ -12,7 +12,10 @@ abstract class StoreActivity extends AppCompatActivity {
 
     void screen(int layout,String heading) {
         setContentView(layout);
-        model=new ViewModelProvider(this).get(StoreViewModel.class);
+        // StoreViewModel requires Application even on hosts that default to a no-arg factory.
+        ViewModelProvider.Factory factory =
+                new ViewModelProvider.AndroidViewModelFactory(getApplication());
+        model = new ViewModelProvider(this, factory).get(StoreViewModel.class);
         View root=findViewById(android.R.id.content);
         if(android.os.Build.VERSION.SDK_INT>=35) {
             root.setOnApplyWindowInsetsListener((view,insets)->{
